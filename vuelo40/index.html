@@ -1607,6 +1607,10 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
     g.font = `700 34px ${F.m}`; const sw = g.measureText(o.status).width + 44;
     g.fillStyle = sc; g.beginPath(); g.roundRect(px + 50, py + 520, sw, 64, 10); g.fill();
     g.fillStyle = ink; g.fillText(o.status, px + 72, py + 564);
+    // flight score, right-aligned on the status row: the number people compare in stories
+    const sTxt = RES.score.total + '/100', sLbl = 'PUNTAJE DE VUELO';
+    g.font = `800 76px ${F.d}`; const sW = g.measureText(sTxt).width; g.fillText(sTxt, px + pw - 50 - sW, py + 584);
+    g.fillStyle = pm; g.font = `500 24px ${F.m}`; g.fillText(sLbl, px + pw - 50 - g.measureText(sLbl).width, py + 500); g.fillStyle = ink;
     g.font = `800 62px ${F.d}`; const yEnd = wrapText(g, o.title, px + 50, py + 690, pw - 100, 74);
     g.font = `500 34px ${F.b}`; g.fillStyle = ink; wrapText(g, o.sub, px + 50, yEnd + 70, pw - 100, 46);
     // key values
@@ -1639,7 +1643,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
   $('#go-share').addEventListener('click', async () => {
     const url = await makeShare();
     $('#share-img').src = url;
-    const msg = T(`Hice VUELO 40 y mi resultado fue: ${RES.o.title} (${RES.o.status.toLowerCase()}). ¿A dónde llega tu avión? ${CFG.shareUrl}`);
+    const msg = T(`Hice VUELO 40 y saqué ${RES.score.total}/100 en mi vuelo: ${RES.o.title} (${RES.o.status.toLowerCase()}). ¿A dónde llega tu avión? ${CFG.shareUrl}`);
     $('#share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
     $('#share').hidden = false;
     track('V40_Share');

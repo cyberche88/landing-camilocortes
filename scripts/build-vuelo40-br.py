@@ -353,8 +353,9 @@ PAIRS = [
     ("[['PASÓ POR TUS MANOS', fmtL(RES.life)], ['A LOS 65 TIENES', fmtL(RES.nw)], ['TU NIF', fmtM(RES.nif) + ' al mes'], ['HORA DE LLEGADA', o.eta]]",
      "[['PASSOU PELAS SUAS MÃOS', fmtL(RES.life)], ['AOS 65 VOCÊ TEM', fmtL(RES.nw)], ['SEU NIF', fmtM(RES.nif) + ' por mês'], ['HORA DE CHEGADA', o.eta]]"),
     ("'Juega gratis y descubre el tuyo'", "'Jogue grátis e descubra o seu'"),
-    ('`Hice VUELO 40 y mi resultado fue: ${RES.o.title} (${RES.o.status.toLowerCase()}). ¿A dónde llega tu avión? ${',
-     '`Joguei o VOO 40 e meu resultado foi: ${RES.o.title} (${RES.o.status.toLowerCase()}). Aonde chega o seu avião? ${'),
+    ("sLbl = 'PUNTAJE DE VUELO'", "sLbl = 'PONTUAÇÃO DO VOO'"),
+    ('`Hice VUELO 40 y saqué ${RES.score.total}/100 en mi vuelo: ${RES.o.title} (${RES.o.status.toLowerCase()}). ¿A dónde llega tu avión? ${',
+     '`Joguei o VOO 40 e fiz ${RES.score.total}/100 no meu voo: ${RES.o.title} (${RES.o.status.toLowerCase()}). Aonde chega o seu avião? ${'),
 
     # ---------- JS: reporte PDF ----------
     ("'Me falta plata', '0.02': 'Casi nada (<5%)', '0.1': 'Algo (~10%)', '0.2': 'Bastante (20% o más)'",
