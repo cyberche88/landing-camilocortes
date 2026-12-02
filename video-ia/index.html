@@ -8,7 +8,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://camiloecortes.com/video-ia">
 <meta property="og:title" content="Cómo hice un video profesional con IA en una tarde">
-<meta property="og:description" content="El paso a paso real y mis 5 prompts para copiar y pegar.">
+<meta property="og:description" content="El paso a paso real, mis 5 prompts y las skills gratis para editar video con Claude.">
 <meta property="og:image" content="https://camiloecortes.com/video-ia/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://camiloecortes.com/video-ia/media/og.jpg">
@@ -77,6 +77,9 @@ fbq('init','3559974890833540');fbq('track','PageView');fbq('track','ViewContent'
   .prompt header b{font-size:16px}
   .prompt pre{margin:0;padding:16px;white-space:pre-wrap;word-wrap:break-word;font:400 15px/1.55 Manrope,system-ui,sans-serif;color:#e7e2fb}
   .prompt pre mark{background:rgba(62,240,193,.14);color:var(--teal);padding:0 4px;border-radius:5px}
+  .prompt pre.cmd{font:700 13.5px/1.55 "Space Mono",ui-monospace,monospace;color:var(--teal);background:#0b0817;margin:14px 16px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);white-space:pre-wrap;word-break:normal;overflow-wrap:break-word}
+  .cmd-note{margin:0;padding:12px 16px 16px;color:var(--muted);font-size:15.5px}
+  .cmd-note strong{color:var(--ink)}
   .copy{flex:none;appearance:none;border:1.5px solid var(--teal);background:transparent;color:var(--teal);font:700 13px Manrope,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
   .copy.ok{background:var(--teal);color:var(--teal-ink)}
   ul.clean{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
@@ -101,7 +104,7 @@ fbq('init','3559974890833540');fbq('track','PageView');fbq('track','ViewContent'
 <main>
   <span class="tag mono">Guía gratis · hecho con Claude</span>
   <h1>Cómo hice un video profesional con IA <em>en una tarde</em></h1>
-  <p class="lead">Sin agencia, sin editor y sin saber editar video. Aquí está el paso a paso real y los 5 prompts que puedes copiar para hacer el tuyo.</p>
+  <p class="lead">Sin agencia, sin editor y sin saber editar video. Aquí está el paso a paso real, los 5 prompts que puedes copiar y las skills gratis que necesitas para hacer el tuyo.</p>
   <div class="by mono">Por Camilo Cortés</div>
 
   <div class="hero-media">
@@ -153,6 +156,38 @@ Usa una metáfora visual fácil de entender. Dame el guion escena por escena en 
 
     <div class="prompt"><header><b>5 · La edición</b><button class="copy" data-p="5">Copiar</button></header>
 <pre id="p5">Une las escenas, las animaciones, la voz y la música siguiendo el guion. Sincroniza los subtítulos con la voz palabra por palabra, resaltando la palabra que se está diciendo. Deja la música baja para que la voz se escuche clara y exporta en vertical 9:16 para Reels.</pre></div>
+  </section>
+
+  <section>
+    <div class="mono kicker">Las skills gratis</div>
+    <h2>Lo que debes instalar para que Claude edite video</h2>
+    <p>Una <strong>skill</strong> es un paquete de instrucciones y herramientas que le enseña a Claude a hacer un trabajo específico. Estas son gratis y de código abierto, y se instalan con un solo comando.</p>
+
+    <div class="idea" style="padding:18px 18px 16px">
+      <div class="mono" style="color:var(--dim)">Antes de empezar necesitas</div>
+      <ul class="clean" style="margin-top:10px">
+        <li><strong>Claude Code</strong>, la versión de Claude que trabaja con archivos en tu computador. Viene con los planes pagos de Claude.</li>
+        <li><strong>Node.js</strong> (versión 22 o superior) y <strong>FFmpeg</strong>. Ambos son gratis. Si no sabes instalarlos, pídeselo a Claude Code: "instálame Node.js y FFmpeg".</li>
+      </ul>
+    </div>
+
+    <div class="prompt"><header><b>1 · HyperFrames, de HeyGen</b><button class="copy" data-p="s1">Copiar</button></header>
+<pre id="ps1" class="cmd">npx skills add heygen-com/hyperframes</pre>
+<p class="cmd-note">La básica. Cuando te pregunte, elige <strong>"Core Skills"</strong>. Con ella Claude convierte escenas, textos animados, voz y música en un video MP4. Incluye <em>media-use</em>, para voz, transcripción, quitar fondos y corregir color.</p></div>
+
+    <div class="prompt"><header><b>2 · Recortar tus tomas habladas</b><button class="copy" data-p="s2">Copiar</button></header>
+<pre id="ps2" class="cmd">npx skills add heygen-com/hyperframes --skill talking-head-recut</pre>
+<p class="cmd-note">Para cuando te grabas hablando: quita los silencios, las pausas y los arranques en falso de tus tomas.</p></div>
+
+    <div class="prompt"><header><b>3 · Subtítulos</b><button class="copy" data-p="s3">Copiar</button></header>
+<pre id="ps3" class="cmd">npx skills add heygen-com/hyperframes --skill embedded-captions</pre>
+<p class="cmd-note">Subtítulos sincronizados con tu voz, como los de mis reels.</p></div>
+
+    <div class="prompt"><header><b>Opcional · Remotion</b><button class="copy" data-p="s4">Copiar</button></header>
+<pre id="ps4" class="cmd">npx skills add remotion-dev/skills</pre>
+<p class="cmd-note">Una alternativa muy usada para crear videos con código, con subtítulos incluidos. Es gratis para uso personal y equipos pequeños; si tienes una empresa más grande, revisa su licencia.</p></div>
+
+    <div class="note">Después de instalarlas, solo háblale a Claude Code como a un editor: "Con estas tomas, quita los silencios, ponle subtítulos y música de fondo, y exporta en vertical". Las skills le dan las herramientas; tú le das la idea.</div>
   </section>
 
   <section>
