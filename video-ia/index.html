@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video con IA: el paso a paso — Camilo Cortés</title>
+<meta name="description" content="Cómo hice un video profesional con IA en una tarde, sin saber editar: el paso a paso real y 5 prompts para copiar y pegar.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://camiloecortes.com/video-ia">
+<meta property="og:title" content="Cómo hice un video profesional con IA en una tarde">
+<meta property="og:description" content="El paso a paso real y mis 5 prompts para copiar y pegar.">
+<meta property="og:image" content="https://camiloecortes.com/video-ia/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://camiloecortes.com/video-ia/media/og.jpg">
+<meta name="theme-color" content="#0d091a">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KLQXEPBHXZ"></script>
+<script>
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date());gtag('config','G-KLQXEPBHXZ');
+</script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','3559974890833540');fbq('track','PageView');fbq('track','ViewContent',{content_name:'guia_video_ia'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3559974890833540&ev=PageView&noscript=1"/></noscript>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    color-scheme:dark;
+    --bg:#0d091a;--bg-2:#130e26;--card:#1a1433;--card-2:#211a40;--line:#2f2659;
+    --ink:#f4f1ff;--muted:#b8afd6;--dim:#8a80ad;
+    --teal:#3ef0c1;--teal-ink:#06261d;--violet:#8b6cff;
+  }
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(60% 40% at 10% 0%,rgba(139,108,255,.22),transparent 70%),
+               radial-gradient(50% 35% at 100% 30%,rgba(62,240,193,.08),transparent 70%)}
+  main{position:relative;max-width:640px;margin:0 auto;padding:28px 18px 120px}
+  .mono{font-family:"Space Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+  .tag{display:inline-flex;align-items:center;gap:8px;color:var(--teal);border:1.5px solid rgba(62,240,193,.55);border-radius:999px;padding:6px 14px}
+  .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+  h1{font-weight:800;font-size:clamp(34px,9vw,50px);line-height:1.05;letter-spacing:-.025em;margin:18px 0 14px}
+  h1 em{font-style:normal;color:var(--teal)}
+  .lead{color:var(--muted);font-size:18px;margin:0 0 22px}
+  .by{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:14px}
+  .hero-media{margin:26px auto 0;max-width:300px;border-radius:26px;overflow:hidden;border:2px solid var(--teal);box-shadow:0 30px 80px -20px rgba(62,240,193,.25),0 20px 60px rgba(0,0,0,.6);aspect-ratio:9/16;background:#000}
+  .hero-media video{display:block;width:100%;height:100%;object-fit:cover}
+  .cap{text-align:center;color:var(--dim);font-size:13px;margin-top:10px}
+  section{margin-top:56px}
+  h2{font-weight:800;font-size:clamp(26px,6.6vw,34px);line-height:1.12;letter-spacing:-.02em;margin:10px 0 14px}
+  p{margin:0 0 14px}
+  .kicker{color:var(--teal)}
+  .idea{background:linear-gradient(135deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+  .idea blockquote{margin:10px 0 0;font-size:20px;line-height:1.4;font-weight:700}
+  .idea blockquote::before{content:"“";color:var(--teal)}
+  .idea blockquote::after{content:"”";color:var(--teal)}
+  ol.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px;counter-reset:s}
+  ol.steps li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px 66px}
+  ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:18px;top:17px;font:700 15px "Space Mono",monospace;color:var(--teal-ink);background:var(--teal);border-radius:10px;width:34px;height:30px;display:grid;place-items:center}
+  ol.steps h3{margin:0 0 4px;font-size:18px;font-weight:800}
+  ol.steps p{margin:0;color:var(--muted);font-size:16px}
+  .note{margin-top:16px;padding:14px 16px;border-left:3px solid var(--violet);background:rgba(139,108,255,.08);border-radius:0 12px 12px 0;color:var(--muted);font-size:15px}
+  .prompt{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:14px;overflow:hidden}
+  .prompt header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card-2)}
+  .prompt header b{font-size:16px}
+  .prompt pre{margin:0;padding:16px;white-space:pre-wrap;word-wrap:break-word;font:400 15px/1.55 Manrope,system-ui,sans-serif;color:#e7e2fb}
+  .prompt pre mark{background:rgba(62,240,193,.14);color:var(--teal);padding:0 4px;border-radius:5px}
+  .copy{flex:none;appearance:none;border:1.5px solid var(--teal);background:transparent;color:var(--teal);font:700 13px Manrope,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+  .copy.ok{background:var(--teal);color:var(--teal-ink)}
+  ul.clean{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  ul.clean li{padding-left:28px;position:relative;color:var(--muted)}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;height:10px;border-radius:3px;background:var(--teal)}
+  ul.clean li strong{color:var(--ink)}
+  .live{display:none;margin-top:56px;border-radius:20px;padding:20px;background:linear-gradient(135deg,#3a1d6e,#1d1640);border:1px solid #5b3fb0}
+  .live.on{display:block}
+  .live .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4d6d;margin-right:8px;box-shadow:0 0 0 0 rgba(255,77,109,.6);animation:pulse 1.6s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,77,109,0)}100%{box-shadow:0 0 0 0 rgba(255,77,109,0)}}
+  .cta{margin-top:56px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;min-height:56px;padding:14px 22px;border-radius:16px;background:var(--teal);color:var(--teal-ink);font:800 17px Manrope,sans-serif;text-decoration:none;box-shadow:0 14px 40px -12px rgba(62,240,193,.55)}
+  .btn svg{width:22px;height:22px}
+  .small{color:var(--dim);font-size:13px;margin-top:12px}
+  footer{margin-top:44px;color:var(--dim);font-size:12.5px;line-height:1.5;text-align:center}
+  .sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(13,9,26,0),rgba(13,9,26,.92) 30%);display:flex;justify-content:center;transform:translateY(120%);visibility:hidden;transition:transform .3s,visibility .3s}
+  .sticky.show{transform:none;visibility:visible}
+  @media (prefers-reduced-motion:reduce){.live .dot{animation:none}.sticky{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag mono">Guía gratis · hecho con Claude</span>
+  <h1>Cómo hice un video profesional con IA <em>en una tarde</em></h1>
+  <p class="lead">Sin agencia, sin editor y sin saber editar video. Aquí está el paso a paso real y los 5 prompts que puedes copiar para hacer el tuyo.</p>
+  <div class="by mono">Por Camilo Cortés</div>
+
+  <div class="hero-media">
+    <video src="media/demo.mp4" poster="media/demo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Fragmentos del video hecho con IA"></video>
+  </div>
+  <p class="cap">Fragmentos del video que hice conversando con Claude.</p>
+
+  <section>
+    <div class="mono kicker">Primero, la idea</div>
+    <h2>La IA no pone la idea. Tú sí.</h2>
+    <p>Todo empezó con una frase. No le pedí a Claude "hazme un video". Le expliqué qué quería que la gente sintiera:</p>
+    <div class="idea">
+      <div class="mono" style="color:var(--dim)">La idea que le di a Claude</div>
+      <blockquote>Un avión, un piloto y 40 años de decisiones de dinero. Que la persona vea que sin un plan, su vida financiera puede estrellarse o aterrizar.</blockquote>
+    </div>
+    <p style="margin-top:16px">Entre más claro le expliques a la IA a quién le hablas y qué quieres que sienta, mejor sale todo lo demás.</p>
+  </section>
+
+  <section>
+    <div class="mono kicker">El paso a paso</div>
+    <h2>Lo que hizo Claude en cada parte</h2>
+    <ol class="steps">
+      <li><h3>El guion</h3><p>Convirtió la idea en una historia de 49 segundos y la organizó en una tabla: tiempo, qué se ve, qué dice la voz y el texto en pantalla.</p></li>
+      <li><h3>Las escenas de cine</h3><p>Escribió las instrucciones de cada escena (el piloto, la cabina, el avión aterrizando) y las generó conectado a una app de video con IA.</p></li>
+      <li><h3>Las animaciones</h3><p>Programó los gráficos: el contador de dinero, el indicador de combustible y el tablero de vuelos. No usé ningún programa de diseño.</p></li>
+      <li><h3>La voz y la música</h3><p>Generó la voz del narrador y escogió la música de un catálogo libre, también desde una app conectada.</p></li>
+      <li><h3>La edición</h3><p>Cortó las escenas, las unió con la voz, sincronizó los subtítulos palabra por palabra y exportó el video en vertical para Reels.</p></li>
+    </ol>
+    <div class="note">Para que Claude <strong>haga</strong> los pasos 2 a 5, y no solo te los explique, tiene que estar conectado a herramientas: por ejemplo, Claude Code o conectores con apps de video como HeyGen. Si solo usas el chat, igual te sirve para el guion y los prompts de cada escena.</div>
+  </section>
+
+  <section>
+    <div class="mono kicker">Tus 5 prompts</div>
+    <h2>Cópialos y cambia lo que está resaltado</h2>
+
+    <div class="prompt"><header><b>1 · El guion</b><button class="copy" data-p="1">Copiar</button></header>
+<pre id="p1">Quiero hacer un video vertical de 40 segundos para Instagram sobre <mark>[tu tema]</mark>. Le hablo a <mark>[quién es tu público]</mark> y quiero que sienta <mark>[la emoción o la decisión que buscas]</mark>.
+Usa una metáfora visual fácil de entender. Dame el guion escena por escena en una tabla con: tiempo, qué se ve, qué dice la voz y el texto en pantalla. El gancho tiene que estar en los primeros 3 segundos.</pre></div>
+
+    <div class="prompt"><header><b>2 · Las escenas</b><button class="copy" data-p="2">Copiar</button></header>
+<pre id="p2">Para cada escena de este guion, escribe una instrucción para generarla con una app de video con IA: tipo de plano, iluminación, movimiento de cámara y estilo. Todas las escenas tienen que parecer de la misma película. Formato vertical 9:16.
+<mark>[pega aquí tu guion]</mark></pre></div>
+
+    <div class="prompt"><header><b>3 · Las animaciones</b><button class="copy" data-p="3">Copiar</button></header>
+<pre id="p3">Crea las animaciones de texto y gráficos de este guion (títulos, contadores, indicadores) en formato vertical 1080×1920. Usa estos colores: <mark>[los colores de tu marca]</mark>. Que se vean modernas y que el texto se lea bien en el celular.</pre></div>
+
+    <div class="prompt"><header><b>4 · La voz</b><button class="copy" data-p="4">Copiar</button></header>
+<pre id="p4">Ajusta el texto de la voz de este guion para que suene natural en español de <mark>[tu país]</mark>, como alguien hablando y no leyendo. Marca las pausas y dime qué tono de voz usar en cada parte.</pre></div>
+
+    <div class="prompt"><header><b>5 · La edición</b><button class="copy" data-p="5">Copiar</button></header>
+<pre id="p5">Une las escenas, las animaciones, la voz y la música siguiendo el guion. Sincroniza los subtítulos con la voz palabra por palabra, resaltando la palabra que se está diciendo. Deja la música baja para que la voz se escuche clara y exporta en vertical 9:16 para Reels.</pre></div>
+  </section>
+
+  <section>
+    <div class="mono kicker">Lo que aprendí</div>
+    <h2>3 cosas que nadie te dice</h2>
+    <ul class="clean">
+      <li><strong>La IA no reemplaza tu criterio.</strong> Tú decides la idea, revisas cada escena y pides cambios. Es una conversación, no un botón mágico.</li>
+      <li><strong>Lo primero que sale no es lo final.</strong> Pedí ajustes varias veces: el ritmo, los colores, una escena que no convencía. Así es como queda bien.</li>
+      <li><strong>La habilidad que importa es saber pedir.</strong> Explicar con claridad lo que quieres es lo que hace la diferencia entre un resultado genérico y uno profesional.</li>
+    </ul>
+  </section>
+
+  <aside class="live" id="live">
+    <div class="mono"><span class="dot"></span>En vivo hoy · 7:30 p.m. (hora Colombia)</div>
+    <h2 style="margin:10px 0 8px;font-size:26px">Cómo uso la IA para mis finanzas y mi negocio</h2>
+    <p style="color:#d9d0ff;margin:0">Hoy hago un live de 30 minutos en mi Instagram. Te muestro en vivo cómo trabajo con Claude, para el contenido y también para organizar mi dinero. Conéctate y trae tus preguntas.</p>
+  </aside>
+
+  <div class="cta">
+    <div class="mono kicker">¿Y ahora qué?</div>
+    <h2 style="margin-top:8px">¿Quieres aplicar esto a tu negocio?</h2>
+    <p style="color:var(--muted)">Esto es parte de lo que enseño: usar la IA para generar nuevas fuentes de ingreso, proteger lo que tienes y entender cómo hacer crecer tu dinero. Escríbeme y conversamos.</p>
+    <a class="btn wa" href="https://wa.me/573005367545?text=Hola%20Camilo%2C%20vi%20la%20gu%C3%ADa%20del%20video%20con%20IA%20y%20quiero%20saber%20c%C3%B3mo%20aplicarlo%20a%20mi%20negocio" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+      Escríbeme por WhatsApp
+    </a>
+    <p class="small">Te respondo yo, no un robot.</p>
+  </div>
+
+  <footer>
+    Camilo Cortés · Afiliado independiente.<br>
+    Contenido educativo. Los resultados dependen de cada persona; esta guía no es una promesa de ingresos ni una recomendación de inversión.
+  </footer>
+</main>
+
+<div class="sticky" id="sticky"><a class="btn wa" href="https://wa.me/573005367545?text=Hola%20Camilo%2C%20vi%20la%20gu%C3%ADa%20del%20video%20con%20IA%20y%20quiero%20saber%20c%C3%B3mo%20aplicarlo%20a%20mi%20negocio" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></div>
+
+<script>
+  function track(name, data){
+    try{ if(window.gtag) gtag('event', name, data||{}); }catch(e){}
+  }
+  // Copiar prompts
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById('p'+b.dataset.p).innerText;
+      var done = function(){ b.textContent='¡Copiado!'; b.classList.add('ok'); setTimeout(function(){ b.textContent='Copiar'; b.classList.remove('ok'); }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function(){ fallback(t); done(); }); }
+      else { fallback(t); done(); }
+      track('copy_prompt', {prompt: b.dataset.p});
+    });
+  });
+  function fallback(t){ var a=document.createElement('textarea'); a.value=t; a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); try{document.execCommand('copy');}catch(e){} a.remove(); }
+  // Clic a WhatsApp
+  document.querySelectorAll('a.wa').forEach(function(a){
+    a.addEventListener('click', function(){
+      try{ if(window.fbq) fbq('track','Contact',{content_name:'guia_video_ia'}); }catch(e){}
+      track('wa_click', {page:'video_ia', place: a.closest('#sticky') ? 'sticky' : 'cta'});
+    });
+  });
+  // Bloque del live: visible solo el 2 de diciembre de 2026 hasta las 9 p.m. (Colombia, UTC-5)
+  (function(){
+    var now = Date.now();
+    var start = Date.parse('2026-12-02T05:00:00Z'), end = Date.parse('2026-12-03T02:00:00Z');
+    if (now >= start && now < end) document.getElementById('live').classList.add('on');
+  })();
+  // Botón fijo de WhatsApp al bajar
+  (function(){
+    var s=document.getElementById('sticky'), cta=document.querySelector('.cta');
+    function upd(){
+      var r=cta.getBoundingClientRect();
+      var show = window.scrollY > 500 && !(r.top < window.innerHeight && r.bottom > 0);
+      s.classList.toggle('show', show);
+    }
+    addEventListener('scroll', upd, {passive:true}); upd();
+  })();
+</script>
+</body>
+</html>
