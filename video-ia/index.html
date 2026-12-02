@@ -201,9 +201,9 @@ Usa una metáfora visual fácil de entender. Dame el guion escena por escena en 
   </section>
 
   <aside class="live" id="live">
-    <div class="mono"><span class="dot"></span>En vivo hoy · 7:30 p.m. (hora Colombia)</div>
+    <div class="mono"><span class="dot"></span><span id="liveWhen">En vivo</span> · 7:30 p.m. (hora Colombia)</div>
     <h2 style="margin:10px 0 8px;font-size:26px">Genera, protege y haz crecer tu dinero</h2>
-    <p style="color:#d9d0ff;margin:0">Hoy hago un live de 30 minutos en mi Instagram sobre los 3 pilares para que tu dinero trabaje para ti este diciembre: generar nuevas fuentes de ingreso, proteger lo que tienes y entender cómo hacerlo crecer. Conéctate y trae tus preguntas.</p>
+    <p style="color:#d9d0ff;margin:0">Hago un live de 30 minutos en mi Instagram sobre los 3 pilares para que tu dinero trabaje para ti este diciembre: generar nuevas fuentes de ingreso, proteger lo que tienes y entender cómo hacerlo crecer. Conéctate y trae tus preguntas.</p>
   </aside>
 
   <div class="cta">
@@ -247,10 +247,12 @@ Usa una metáfora visual fácil de entender. Dame el guion escena por escena en 
       track('wa_click', {page:'video_ia', place: a.closest('#sticky') ? 'sticky' : 'cta'});
     });
   });
-  // Bloque del live: visible solo el 2 de diciembre de 2026 hasta las 9 p.m. (Colombia, UTC-5)
+  // Bloque del live (jueves 3 de diciembre, 7:30 p.m.): visible hasta las 9 p.m. del jueves (Colombia, UTC-5)
   (function(){
     var now = Date.now();
-    var start = Date.parse('2026-12-02T05:00:00Z'), end = Date.parse('2026-12-03T02:00:00Z');
+    var start = Date.parse('2026-12-02T05:00:00Z'), end = Date.parse('2026-12-04T02:00:00Z');
+    var isLiveDay = now >= Date.parse('2026-12-03T05:00:00Z');
+    document.getElementById('liveWhen').textContent = isLiveDay ? 'En vivo hoy' : 'En vivo mañana, jueves 3 de diciembre';
     if (now >= start && now < end) document.getElementById('live').classList.add('on');
   })();
   // Botón fijo de WhatsApp al bajar
